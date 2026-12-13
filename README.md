@@ -1,6 +1,14 @@
 # AI Quality & Operational Reliability
 
-A deterministic evaluator reviews the text of synthetic business messages using documented policies. The labeled cases supply expected outcomes for evaluation. Examining the case text and its accompanying context makes each failure traceable to a specific rule.
+Can deterministic policy checks reliably flag synthetic business messages that need review?
+
+![Recall falls from 100% in baseline to 71.4% in holdout and 50% in monitoring](assets/study.svg)
+
+Evaluate message text against explicit policies, compare results with authored labels and inspect the triggering evidence.
+
+Recall fell from 71.4% in holdout to 50% in monitoring. Both batches failed the 85% rollout gate.
+
+![Missed violations and incorrect flags by policy, with unsupported claims and duplicates accounting for all observed errors](assets/detail.svg)
 
 ## Reproduce
 

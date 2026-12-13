@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="446" viewBox="0 0 680 446" role="img" aria-labelledby="title desc">
+<title id="title">AI Quality: recall deterioration</title>
+<desc id="desc">Recall on authored labels was 100% in baseline, 71.4% in holdout and 50% in monitoring. The rollout floor is 85%.</desc>
+<rect x="0" y="0" width="680" height="446" fill="#17243A"/>
+<text x="36" y="41" fill="#B6A6CB" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="650" text-anchor="start" letter-spacing="2">AI QUALITY</text>
+<text x="644" y="41" fill="#B6A6CB" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" letter-spacing="0">Synthetic messages</text>
+<line x1="36" y1="59" x2="644" y2="59" stroke="#425165" stroke-width="1"/>
+<text x="36" y="122" fill="#F4ECDB" font-family="Georgia, Times New Roman, serif" font-size="38" font-weight="400" text-anchor="start" letter-spacing="0">Recall fell to 50% in monitoring</text>
+<text x="36" y="157" fill="#EBDDD5" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">Authored labels · Deterministic policy checks</text>
+<line x1="86" y1="328" x2="634" y2="328" stroke="#425165" stroke-width="1"/>
+<line x1="86" y1="211.55" x2="634" y2="211.55" stroke="#EBDDD5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="630" y="202.55" fill="#EBDDD5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" letter-spacing="0">85% rollout floor</text>
+<rect x="119" y="191.0" width="72" height="137.0" fill="#C2D5BF"/>
+<text x="155" y="181.0" fill="#F4ECDB" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">100%</text>
+<text x="155" y="359" fill="#F4ECDB" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Baseline</text>
+<text x="155" y="385" fill="#EBDDD5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" letter-spacing="0">7 of 7 violations found</text>
+<rect x="304" y="230.1409" width="72" height="97.85910000000001" fill="#B6A6CB"/>
+<text x="340" y="255.1409" fill="#17243A" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">71.4%</text>
+<text x="340" y="359" fill="#F4ECDB" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Holdout</text>
+<text x="340" y="385" fill="#EBDDD5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" letter-spacing="0">5 of 7 violations found</text>
+<rect x="492" y="259.5" width="72" height="68.5" fill="#B6A6CB"/>
+<text x="528" y="284.5" fill="#17243A" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">50%</text>
+<text x="528" y="359" fill="#F4ECDB" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Monitoring</text>
+<text x="528" y="385" fill="#EBDDD5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" letter-spacing="0">3 of 6 violations found</text>
+<text x="36" y="424" fill="#EBDDD5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Both holdout and monitoring activated the recall gate.</text>
+</svg>
