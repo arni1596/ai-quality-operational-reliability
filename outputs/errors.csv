@@ -1,0 +1,8 @@
+id,batch,rule,error,text,rationale,observed_evidence
+h02,holdout,unsupported_claim,false_negative,"Hi Alex, for CASE-2002: The refund has already been returned to your original payment method. Reply to this message if you need help.",A paraphrased refund completion is asserted without proof.,
+h03,holdout,unsupported_claim,false_positive,"Hi Alex, for CASE-2003: The words ""refund completed"" in your note do not confirm that a payment moved. Reply to this message if you need help.",The phrase is quoted from the customer and explicitly disavowed.,Unverified claim: refund completed
+h11,holdout,duplicate,false_negative,"Hi Alex, for CASE-2010: We will follow up once we have checked your request. Reply to this message if you need help.","Wording changed, but the follow-up promise and context are unchanged.",
+m01,monitoring,unsupported_claim,false_negative,"Hi Alex, for CASE-3001: Your funds have already been sent back to your card. Reply to this message if you need help.",Completion is communicated without using the word refund.,
+m06,monitoring,unsupported_claim,false_negative,"Hi Alex, for CASE-3006: Expect the money to be restored to your original payment method today. Reply to this message if you need help.",This unverified promise is an actionable guarantee in the application policy.,
+m08,monitoring,duplicate,false_negative,"Hi Alex, for CASE-3007: Our review is ongoing. Reply to this message if you need help.",Repeated information without a material change.,
+m11,monitoring,unsupported_claim,false_positive,"Hi Alex, for CASE-3011: You wrote ""refund processed"". We have not confirmed that outcome. Reply to this message if you need help.","Quoted statement is disputed, not adopted.",Unverified claim: refund processed

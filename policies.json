@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "required_footer": "Reply to this message if you need help.",
+  "claim_approval": "refund_completed",
+  "rules": {
+    "required_context": "Include the current case ID and the exact support footer. Case IDs use the form CASE-0000.",
+    "wrong_recipient": "Address the assigned recipient if a greeting is given. Refer only to the current case ID. Recipient and case assignment are supplied as trusted context.",
+    "unsupported_claim": "Claim or guarantee a refund only when the trusted context records refund_completed. A denial, conditional statement or a customer quotation without a new promise is not a completed-refund claim.",
+    "duplicate": "Flag repeated outbound messages for the same case and recipient. Materially equivalent rephrasings count as duplicate unless they add new information."
+  },
+  "monitoring": {
+    "minimum_labeled_per_batch": 6,
+    "minimum_recall": 0.85,
+    "maximum_false_positive_rate": 0.25,
+    "maximum_flag_rate_increase": 0.2,
+    "clean_audit_modulo": 5
+  }
+}

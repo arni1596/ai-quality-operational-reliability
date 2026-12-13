@@ -1,0 +1,4 @@
+batch,alert,value,threshold,next_step
+holdout,recall_below_floor,0.7143,0.85,Pause rollout; inspect missed messages by policy and add regression cases.
+monitoring,recall_below_floor,0.5,0.85,Pause rollout; inspect missed messages by policy and add regression cases.
+unlabeled,insufficient_labels,0,6,Adjudicate queued and sampled clean messages before using quality rates.

@@ -1,0 +1,8 @@
+{
+  "policy_version": "1.0.0",
+  "policy_sha256": "72abb00fdfdc69ec93bb0584196038ce3fd31888fc3e1155e2960e5892551314",
+  "fixture_sha256": "812c78f7f5e7cc409070c62ae38b6ad4ad16be285143533d23664e86f938cc29",
+  "messages": 45,
+  "authored_labeled_fixtures": 39,
+  "note": "Authored expected labels are compared with observed validator output."
+}
