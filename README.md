@@ -2,13 +2,13 @@
 
 Can deterministic policy checks reliably flag synthetic business messages that need review?
 
-![Recall falls from 100% in baseline to 71.4% in holdout and 50% in monitoring](assets/study.svg)
+![Holdout recall 71.4% and monitoring recall 50%, both below the 85% rollout gate](assets/study.svg)
 
 Evaluate message text against explicit policies, compare results with authored labels and inspect the triggering evidence.
 
 Recall fell from 71.4% in holdout to 50% in monitoring. Both batches failed the 85% rollout gate.
 
-![Missed violations and incorrect flags by policy, with unsupported claims and duplicates accounting for all observed errors](assets/detail.svg)
+![Evaluation path from monitoring.csv: baseline, holdout, monitoring, and the unlabeled batch](assets/detail.svg)
 
 ## Reproduce
 
@@ -17,7 +17,10 @@ With Python 3, run these commands from this project directory. The runner uses t
 ```text
 python run.py
 python -m unittest discover -s tests -v
+python scripts/render_figure.py
 ```
+
+`render_figure.py` redraws `assets/study.svg` and `assets/detail.svg` from `outputs/monitoring.csv` and the recall gate in `outputs/alerts.csv`.
 
 Start with [the policy definitions](policies.json) and [labeled cases](data/cases.jsonl). [The runner](run.py) writes evaluation, error, review queue, and monitoring outputs. [The regression suite](tests/test_quality.py) covers the determinism of the run and the validator's current behavior. All seven tests passed.
 
