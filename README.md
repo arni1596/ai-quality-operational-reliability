@@ -58,3 +58,7 @@ The benchmark covers the documented rules on synthetic examples. Production use 
 ## Contribution and data disclosure
 
 Ishani Talukder selected the business question, defined the deliverables, and approved this release. AI assistants helped implement and document the project, execute checks, and verify outputs. The synthetic data and scenarios do not represent Salesforce or any employer.
+
+## Operational decision
+
+Hold rollout while shifted-batch recall remains below the 85% gate. False negatives can allow a policy violation to go unreviewed; false positives consume reviewer capacity. Route uncertain cases to a person, review missed patterns by policy and rerun the same labeled regression and holdout sets before reconsidering the release.
