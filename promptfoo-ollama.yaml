@@ -1,0 +1,11 @@
+description: Optional local LLM experiment (not part of no-model CI)
+prompts:
+  - file://evals/prompts/policy-v1.txt
+  - file://evals/prompts/policy-v2.txt
+providers:
+  - id: ollama:chat:qwen3:8b
+    config:
+      temperature: 0
+      think: false
+      format: json
+tests: file://evals/promptfoo-cases.json

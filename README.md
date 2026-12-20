@@ -19,7 +19,7 @@ flowchart LR
 
 ## V1 and V2 regression
 
-The [versioned YAML matrix](evals/regression.yaml) tests 14 development cases; V1 passes 10 and V2 passes all 14. V2 adds narrow refund-claim patterns and disputed-quotation handling. Historical monitoring recall rises from 50.0% to 83.3%, still below the 85% rollout gate. These cases informed the revision, so the replay is not independent validation. [Compare versions](evals/README.md).
+The [versioned YAML matrix](evals/regression.yaml) tests 14 development cases; V1 passes 10 and V2 passes all 14. V2 adds narrow refund-claim patterns and disputed-quotation handling. Historical monitoring recall rises from 50.0% to 83.3%, still below the 85% rollout gate. These cases informed the revision, so the replay is not independent validation. [Compare versions and run Promptfoo](evals/README.md). The offline provider matrix compares both rule versions against each case; an optional local Ollama configuration compares actual versioned prompts separately.
 
 ```sh
 pip install -r evals/requirements.txt

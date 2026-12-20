@@ -1,0 +1,9 @@
+description: Compare the deterministic V1 and V2 message validators
+prompts:
+  - '{{payload}}'
+providers:
+  - id: file://evals/provider.py:call_v1
+    label: V1
+  - id: file://evals/provider.py:call_v2
+    label: V2
+tests: file://evals/promptfoo-cases.json
