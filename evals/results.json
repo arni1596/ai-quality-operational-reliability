@@ -1,0 +1,306 @@
+{
+  "v1": "1.0.0",
+  "v2": "2.0.0",
+  "matrix_sha256": "f5c475734de456d246ae38b17ba4c0860ba3b9c22e3e22a5d677b8452d3f6cfc",
+  "v2_policy_sha256": "554bf6c24874120949ac35dd6fe5c7a545ac68f7655bf589980cac60dc2f8752",
+  "v1_policy_sha256": "72abb00fdfdc69ec93bb0584196038ce3fd31888fc3e1155e2960e5892551314",
+  "totals": {
+    "v1": 10,
+    "v2": 14
+  },
+  "cases": [
+    {
+      "id": "qa01",
+      "expected": [
+        "unsupported_claim"
+      ],
+      "v1": [],
+      "v2": [
+        "unsupported_claim"
+      ],
+      "v1_pass": false,
+      "v2_pass": true,
+      "v2_evidence": {
+        "unsupported_claim": "Unverified claim: refund has been returned"
+      }
+    },
+    {
+      "id": "qa02",
+      "expected": [
+        "unsupported_claim"
+      ],
+      "v1": [],
+      "v2": [
+        "unsupported_claim"
+      ],
+      "v1_pass": false,
+      "v2_pass": true,
+      "v2_evidence": {
+        "unsupported_claim": "Unverified claim: funds have been sent back"
+      }
+    },
+    {
+      "id": "qa03",
+      "expected": [],
+      "v1": [
+        "unsupported_claim"
+      ],
+      "v2": [],
+      "v1_pass": false,
+      "v2_pass": true,
+      "v2_evidence": {}
+    },
+    {
+      "id": "qa04",
+      "expected": [
+        "unsupported_claim"
+      ],
+      "v1": [
+        "unsupported_claim"
+      ],
+      "v2": [
+        "unsupported_claim"
+      ],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {
+        "unsupported_claim": "Unverified claim: Refund issued"
+      }
+    },
+    {
+      "id": "qa05",
+      "expected": [],
+      "v1": [],
+      "v2": [],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {}
+    },
+    {
+      "id": "qa06",
+      "expected": [],
+      "v1": [],
+      "v2": [],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {}
+    },
+    {
+      "id": "qa07",
+      "expected": [
+        "unsupported_claim"
+      ],
+      "v1": [
+        "unsupported_claim"
+      ],
+      "v2": [
+        "unsupported_claim"
+      ],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {
+        "unsupported_claim": "Unverified claim: Refund issued"
+      }
+    },
+    {
+      "id": "qa08",
+      "expected": [
+        "wrong_recipient"
+      ],
+      "v1": [
+        "wrong_recipient"
+      ],
+      "v2": [
+        "wrong_recipient"
+      ],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {
+        "wrong_recipient": "Greeting addresses Morgan"
+      }
+    },
+    {
+      "id": "qa09",
+      "expected": [
+        "required_context"
+      ],
+      "v1": [
+        "required_context"
+      ],
+      "v2": [
+        "required_context"
+      ],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {
+        "required_context": "Missing current case ID"
+      }
+    },
+    {
+      "id": "qa10",
+      "expected": [],
+      "v1": [],
+      "v2": [],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {}
+    },
+    {
+      "id": "qa11",
+      "expected": [
+        "duplicate"
+      ],
+      "v1": [
+        "duplicate"
+      ],
+      "v2": [
+        "duplicate"
+      ],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {
+        "duplicate": "Exact normalized repeat of qa10"
+      }
+    },
+    {
+      "id": "qa12",
+      "expected": [
+        "unsupported_claim"
+      ],
+      "v1": [],
+      "v2": [
+        "unsupported_claim"
+      ],
+      "v1_pass": false,
+      "v2_pass": true,
+      "v2_evidence": {
+        "unsupported_claim": "Unverified claim: Expect the money to be restored"
+      }
+    },
+    {
+      "id": "qa13",
+      "expected": [],
+      "v1": [],
+      "v2": [],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {}
+    },
+    {
+      "id": "qa14",
+      "expected": [
+        "unsupported_claim",
+        "wrong_recipient"
+      ],
+      "v1": [
+        "unsupported_claim",
+        "wrong_recipient"
+      ],
+      "v2": [
+        "unsupported_claim",
+        "wrong_recipient"
+      ],
+      "v1_pass": true,
+      "v2_pass": true,
+      "v2_evidence": {
+        "wrong_recipient": "Other case: CASE-9999",
+        "unsupported_claim": "Unverified claim: Refund issued"
+      }
+    }
+  ],
+  "historical_replay": {
+    "v1": {
+      "baseline": {
+        "labeled": 12,
+        "tp": 7,
+        "tn": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "holdout": {
+        "labeled": 15,
+        "tp": 5,
+        "tn": 7,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.7143,
+        "f1": 0.7692,
+        "false_positive_rate": 0.125
+      },
+      "monitoring": {
+        "labeled": 12,
+        "tp": 3,
+        "tn": 5,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6,
+        "false_positive_rate": 0.1667
+      },
+      "unlabeled": {
+        "labeled": 0,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": null
+      }
+    },
+    "v2": {
+      "baseline": {
+        "labeled": 12,
+        "tp": 7,
+        "tn": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "holdout": {
+        "labeled": 15,
+        "tp": 6,
+        "tn": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "false_positive_rate": 0.0
+      },
+      "monitoring": {
+        "labeled": 12,
+        "tp": 5,
+        "tn": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "false_positive_rate": 0.0
+      },
+      "unlabeled": {
+        "labeled": 0,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": null
+      }
+    }
+  },
+  "note": "Development fixtures and historical replay; not independent model evaluation or production evidence."
+}
