@@ -19,3 +19,25 @@ The last two rows are retrospective replays of examples that informed the revisi
 [Matrix](regression.yaml) · [V2 rule definitions](policy-v2.yaml) · [Case-level differences and rule evidence](results.json)
 
 This is a deterministic evaluator, not LLM inference; no model, paid API, hallucination detection benchmark, or token-cost measurement is claimed. A separately versioned LLM prompt and model-backed eval would be a future independent experiment.
+
+## Promptfoo inspection
+
+The same 14 YAML cases drive two offline custom Python providers. The generator puts only trusted metadata and untrusted message text into the provider request; expected labels are separate assertions. Promptfoo checks the JSON schema and exact policy labels. CI verifies all 28 outputs against the native comparison, so V1's four expected assertion failures cannot hide a V2 regression or a provider crash.
+
+```sh
+pip install -r evals/requirements.txt
+python evals/generate_promptfoo_cases.py --check
+npx --yes promptfoo@0.128.0 eval -c promptfooconfig.yaml --no-cache --no-share
+npx --yes promptfoo@0.128.0 view
+```
+
+The first evaluation intentionally has four V1 assertion failures. No paid API keys are required. The providers execute Python, **not** LLM inference.
+
+For a separate optional model experiment, start Ollama locally, pull `qwen3:8b`, and run:
+
+```sh
+ollama pull qwen3:8b
+npx --yes promptfoo@0.128.0 eval -c promptfoo-ollama.yaml --no-cache --no-share
+```
+
+That configuration compares two version-controlled prompt texts with the same assertions. It is not part of CI and no inference results are claimed. Local hardware and model download are required. See the [Promptfoo Python provider](https://www.promptfoo.dev/docs/providers/python/) and [Ollama provider](https://www.promptfoo.dev/docs/providers/ollama/) documentation.

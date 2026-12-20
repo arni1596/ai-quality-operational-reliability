@@ -18,3 +18,32 @@ jobs:
         with:
           name: regression-evidence
           path: /tmp/evaluation.json
+  promptfoo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PROMPTFOO_DISABLE_TELEMETRY: '1'
+      PROMPTFOO_DISABLE_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r evals/requirements.txt
+      - run: python evals/generate_promptfoo_cases.py --check
+      - name: Run both local providers and verify every result
+        run: |
+          mkdir -p artifacts
+          set +e
+          npx --yes promptfoo@0.128.0 eval -c promptfooconfig.yaml --no-cache --no-share -o artifacts/promptfoo.json -o artifacts/promptfoo.html
+          status=$?
+          set -e
+          echo "Promptfoo exit: $status (V1 intentionally fails four cases)"
+          python evals/check_promptfoo.py artifacts/promptfoo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-evidence
+          path: artifacts/
