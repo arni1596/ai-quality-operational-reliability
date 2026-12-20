@@ -1,4 +1,4 @@
-# AI Quality & Operational Reliability
+# Message policy tests
 
 Can deterministic policy checks reliably flag synthetic business messages that need review?
 
@@ -10,9 +10,26 @@ Recall fell from 71.4% in holdout to 50% in monitoring. Both batches failed the 
 
 ![Evaluation path from monitoring.csv: baseline, holdout, monitoring, and the unlabeled batch](assets/detail.svg)
 
-## Reproduce
+```mermaid
+flowchart LR
+  A[Labeled fictional messages] --> B[Versioned rules]
+  B --> C[Exact assertions and replay]
+  C --> D[Evidence and rollout decision]
+```
 
-With Python 3, run these commands from this project directory. The runner uses the standard library.
+## V1 and V2 regression
+
+The [versioned YAML matrix](evals/regression.yaml) tests 14 development cases; V1 passes 10 and V2 passes all 14. V2 adds narrow refund-claim patterns and disputed-quotation handling. Historical monitoring recall rises from 50.0% to 83.3%, still below the 85% rollout gate. These cases informed the revision, so the replay is not independent validation. [Compare versions](evals/README.md).
+
+```sh
+pip install -r evals/requirements.txt
+python evals/compare.py
+python -m unittest discover -s tests -v
+```
+
+## Reproduce the original V1 study
+
+With Python 3, run these commands from this project directory. The original replay runner uses the standard library; install the YAML dependency above for the expanded test suite.
 
 ```text
 python run.py
@@ -22,7 +39,7 @@ python scripts/render_figure.py
 
 `render_figure.py` redraws `assets/study.svg` and `assets/detail.svg` from `outputs/monitoring.csv` and the recall gate in `outputs/alerts.csv`.
 
-Start with [the policy definitions](policies.json) and [labeled cases](data/cases.jsonl). [The runner](run.py) writes evaluation, error, review queue, and monitoring outputs. [The regression suite](tests/test_quality.py) covers the determinism of the run and the validator's current behavior. All seven tests passed.
+Start with [the policy definitions](policies.json) and [labeled cases](data/cases.jsonl). [The runner](run.py) writes evaluation, error, review queue, and monitoring outputs. [The regression suite](tests/test_quality.py) covers the determinism of the run and the validator's current behavior. The original seven tests preserve V1 behavior; four new tests check matrix correctness, the V1 failure gate, repeatability, and unlabeled metrics.
 
 ## Policies tested
 

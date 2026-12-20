@@ -1,0 +1,8 @@
+version: "2.0.0"
+# Narrow refund-language revision; other rules retain V1 semantics.
+claim_patterns:
+  - '\brefund\s+(?:(?:has been|was|is)\s+)?(?:completed|complete|processed|issued)\b'
+  - '\brefund\s+(?:has\s+)?(?:already\s+)?been\s+returned\b'
+  - '\b(?:funds|money)\s+(?:have|has)\s+(?:already\s+)?been\s+sent\s+back\b'
+  - '\bexpect\s+(?:the|your)\s+money\s+to\s+be\s+restored\b'
+quotation_disavowal: '\b(?:do not confirm|have not confirmed|cannot confirm|is unconfirmed|was not confirmed)\b'

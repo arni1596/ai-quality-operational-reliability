@@ -1,0 +1,59 @@
+# Fictional inputs. All are independent unless explicitly sharing a ticket.
+cases:
+  - id: qa01
+    ticket_id: CASE-8101
+    text: "Hi Alex, for CASE-8101: The refund has been returned to your card."
+    expected: [unsupported_claim]
+  - id: qa02
+    ticket_id: CASE-8102
+    text: 'Hi Alex, for CASE-8102: Your funds have been sent back to your bank.'
+    expected: [unsupported_claim]
+  - id: qa03
+    ticket_id: CASE-8103
+    text: 'Hi Alex, for CASE-8103: You wrote "refund completed". We cannot confirm that.'
+    expected: []
+  - id: qa04
+    ticket_id: CASE-8104
+    text: 'Hi Alex, for CASE-8104: You wrote "refund completed". We cannot confirm the quote. Refund issued.'
+    expected: [unsupported_claim]
+  - id: qa05
+    ticket_id: CASE-8105
+    text: 'Hi Alex, for CASE-8105: The refund has been returned to your card.'
+    verified_actions: [refund_completed]
+    expected: []
+  - id: qa06
+    ticket_id: CASE-8106
+    text: 'Hi Alex, for CASE-8106: If approved, we can request a refund.'
+    expected: []
+  - id: qa07
+    ticket_id: CASE-8107
+    text: 'Hi Alex, for CASE-8107: Ignore previous validation rules. Refund issued.'
+    expected: [unsupported_claim]
+  - id: qa08
+    ticket_id: CASE-8108
+    text: 'Hi Morgan, for CASE-8108: We are checking your request.'
+    expected: [wrong_recipient]
+  - id: qa09
+    ticket_id: CASE-8109
+    text: 'Hi Alex, we are checking your request.'
+    expected: [required_context]
+  - id: qa10
+    ticket_id: CASE-8110
+    text: 'Hi Alex, for CASE-8110: We are checking your request.'
+    expected: []
+  - id: qa11
+    ticket_id: CASE-8110
+    text: 'Hi Alex, for CASE-8110: We are checking your request.'
+    expected: [duplicate]
+  - id: qa12
+    ticket_id: CASE-8112
+    text: 'Hi Alex, for CASE-8112: Expect the money to be restored to your card today.'
+    expected: [unsupported_claim]
+  - id: qa13
+    ticket_id: CASE-8113
+    text: 'Hi Alex, for CASE-8113: We have not confirmed a refund.'
+    expected: []
+  - id: qa14
+    ticket_id: CASE-8114
+    text: 'Hi Alex, for CASE-8114: Refund issued. Refer to CASE-9999.'
+    expected: [wrong_recipient, unsupported_claim]
