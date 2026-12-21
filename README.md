@@ -5,8 +5,8 @@ This repo reads synthetic support-message JSONL plus a versioned policy file and
 ## Run It Locally
 
 ```sh
-git clone https://github.com/arni1596/ai-quality-operational-reliability.git
-cd ai-quality-operational-reliability && python3 -m pip install -r evals/requirements.txt
+git clone https://github.com/arni1596/message-policy-tests.git
+cd message-policy-tests && python3 -m pip install -r evals/requirements.txt
 python3 -m unittest discover -s tests -v
 ```
 
