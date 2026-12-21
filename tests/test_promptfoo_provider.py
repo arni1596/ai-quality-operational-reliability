@@ -22,3 +22,11 @@ class TestProvider(unittest.TestCase):
         payload["current"]["expected"] = []
         with self.assertRaises(ValueError):
             call_v2(json.dumps(payload), {}, {})
+
+    def test_reject_truncated_provider_payload(self):
+        with self.assertRaises(json.JSONDecodeError):
+            call_v2('{"current":{"id":"ops-4412-trunc-2026-11-02T18:44:11.003-05:00"', {}, {})
+        payload = json.loads(generate()[0]["vars"]["payload"])
+        payload["current"]["text"] = ""
+        result = json.loads(call_v2(json.dumps(payload), {}, {})["output"])
+        self.assertIn("required_context", result["violations"])
